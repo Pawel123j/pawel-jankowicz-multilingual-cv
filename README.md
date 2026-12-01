@@ -46,3 +46,9 @@ Checked at two viewport widths — 1280 px (two-column layout) and 375 px
   bullet and never split a bullet, certificate, skill or language row. The
   screen layout is unaffected. Headroom is small: the German view, the tallest,
   takes about two more one-line bullets before a third page appears.
+- **Position order in PDF text** (`tests/pdf-text.test.js`): text read back
+  from the printed PDF with pdf.js (content-stream order, as copy-paste and
+  `pdftotext -raw` give it) lists the positions newest first, each as role →
+  date → company with nothing in between. Poppler's layout mode
+  (`pdftotext` without `-raw`) is a column-guessing heuristic and is not part
+  of the contract: on page 2 it mixes sidebar skill chips into the Linkart entry.
