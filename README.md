@@ -30,3 +30,9 @@ Checked at two viewport widths — 1280 px (two-column layout) and 375 px
   candidate's name, never translated), followed only by `h2` section titles —
   four in the sidebar, five in the main column — with no skipped levels. Every
   `h2` has a `data-i18n` key present in the active language's `I18N` dictionary.
+- **Document language** (`tests/lang.test.js`): after every click on the
+  language bar and after a reload, `<html lang>` equals the code of the
+  language the content is rendered in, and exactly that button is active.
+  The choice is saved in `localStorage` (`pj_cv_lang`); a saved value that is
+  not one of `pl`, `en`, `fr`, `de`, `es` (codes are case-sensitive) falls back
+  to `pl` for the content, `<html lang>`, the active button and the stored value.
