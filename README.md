@@ -36,3 +36,7 @@ Checked at two viewport widths — 1280 px (two-column layout) and 375 px
   The choice is saved in `localStorage` (`pj_cv_lang`); a saved value that is
   not one of `pl`, `en`, `fr`, `de`, `es` (codes are case-sensitive) falls back
   to `pl` for the content, `<html lang>`, the active button and the stored value.
+- **Dates across translations** (`tests/dates.test.js`): every `.exp-when`
+  label resolves to the same months and years (e.g. Pekao `2023-12 → 2026-08`)
+  in all five languages; month names are parsed with a table kept in the test,
+  independent of the page's `I18N`.
