@@ -55,6 +55,11 @@ an error if any real value is left; it never prints the values. It also takes a
 source and an output directory, e.g. for an older revision:
 `node scripts/synthetic.js <page.html> <dir>`.
 
+`npm run demo` runs the three-minute demo on synthetic copies only. It shows
+colour contrast at the audit base `a3256d3` (34 violations at 1280 and 375 px)
+and now (0), then the contact-data check (HTML vs offline PDF) at both
+revisions.
+
 What the tests read and write:
 
 - **Read:** only the page under test and its local assets. Every
