@@ -6,7 +6,10 @@ const path = require('node:path');
 const { chromium } = require('playwright');
 
 const ROOT = path.join(__dirname, '..');
-const PAGE_URL = 'file://' + path.join(ROOT, 'index.html');
+// CV_PAGE points the tests at another copy of the page, e.g. the synthetic demo
+// sample from `npm run demo:synthetic`; default is the real index.html.
+const PAGE_FILE = path.resolve(ROOT, process.env.CV_PAGE || 'index.html');
+const PAGE_URL = 'file://' + PAGE_FILE;
 const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const LANGS = ['pl', 'en', 'fr', 'de', 'es'];
 const WIDTHS = [1280, 375]; // two-column desktop layout and single-column (<=760px) layout
@@ -41,4 +44,4 @@ async function switchLang(page, lang) {
   require('node:assert/strict').equal(await page.evaluate(() => document.documentElement.lang), lang);
 }
 
-module.exports = { AXE, LANGS, WIDTHS, contrast, launch, close, openPage, switchLang };
+module.exports = { PAGE_FILE, AXE, LANGS, WIDTHS, contrast, launch, close, openPage, switchLang };

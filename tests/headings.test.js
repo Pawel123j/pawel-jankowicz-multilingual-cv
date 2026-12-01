@@ -23,7 +23,8 @@ for (const width of WIDTHS) {
         const where = `${lang} @ ${width}px`;
         assert.equal(hs.filter(h => h.level === 1).length, 1, `${where}: exactly one h1`);
         assert.equal(hs[0].level, 1, `${where}: first heading is h1`);
-        assert.equal(hs[0].text, 'Paweł Jankowicz', `${where}: h1 is the candidate name`);
+        const name = await page.evaluate(() => document.title.split(' — ')[0]);
+        assert.equal(hs[0].text, name, `${where}: h1 is the candidate name from <title>`);
         for (let i = 1; i < hs.length; i++) {
           assert.ok(hs[i].level <= hs[i - 1].level + 1,
             `${where}: level skip ${hs[i - 1].level} -> ${hs[i].level} before "${hs[i].text}"`);

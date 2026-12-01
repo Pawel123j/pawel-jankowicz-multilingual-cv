@@ -6,13 +6,16 @@ const { test, before, after } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { LANGS, launch, close, openPage, switchLang } = require('./helpers');
+const { PAGE_FILE, LANGS, launch, close, openPage, switchLang } = require('./helpers');
 const qr = require('../scripts/qr');
 
 before(launch);
 after(close);
 
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
+// Failure messages go to terminals and CI logs: show a link's scheme and a
+// short hash, never the address or number itself.
+const redact = u => `${u.split(':')[0]}:#${require('node:crypto').createHash('sha256').update(u).digest('hex').slice(0, 8)}`;
 const norm = s => s.normalize('NFKC').replace(/[^\p{L}\p{N}@.+]+/gu, '');
 
 async function readPdf(buffer) {
@@ -43,7 +46,7 @@ test('every language: PDF links and contact text match the HTML', async () => {
       const bar = await page.$$eval('.contact-bar > a, .contact-bar > span', els => els.map(e => e.textContent.trim()));
       const pdf = await readPdf(await page.pdf({ preferCSSPageSize: true, printBackground: true }));
       // A link wrapped over two lines gives one annotation per line, so compare targets as sets.
-      assert.deepEqual([...new Set(pdf.links)].sort(), [...new Set(expected)], `${lang}: PDF link targets`);
+      assert.deepEqual([...new Set(pdf.links)].sort().map(redact), [...new Set(expected)].map(redact), `${lang}: PDF link targets (redacted)`);
       const flat = norm(pdf.text);
       for (const t of bar) assert.ok(flat.includes(norm(t)), `${lang}: contact "${t.split(' ')[0]}…" missing from PDF text`);
     }
@@ -65,7 +68,7 @@ test('portfolio QR code is a local file that renders offline', async () => {
 });
 
 test('qr-portfolio.svg encodes the href of the header QR link', async () => {
-  const committed = fs.readFileSync(qr.OUT, 'utf8');
-  assert.equal(committed, await qr.render(), 'qr-portfolio.svg is stale: run `npm run qr`');
+  const committed = fs.readFileSync(path.join(path.dirname(PAGE_FILE), 'qr-portfolio.svg'), 'utf8');
+  assert.equal(committed, await qr.render(qr.portfolioUrl(PAGE_FILE)), 'qr-portfolio.svg is stale: run `npm run qr`');
   assert.notEqual(committed, await qr.render('https://example.invalid/'), 'a different URL must give a different code');
 });

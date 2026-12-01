@@ -9,8 +9,8 @@ const ROOT = path.join(__dirname, '..');
 const OUT = path.join(ROOT, 'qr-portfolio.svg');
 const OPTIONS = { type: 'svg', errorCorrectionLevel: 'M', margin: 0, color: { dark: '#000000', light: '#ffffff' } };
 
-function portfolioUrl() {
-  const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+function portfolioUrl(pageFile = path.join(ROOT, 'index.html')) {
+  const html = fs.readFileSync(pageFile, 'utf8');
   const m = html.match(/<a class="head-qr" href="([^"]+)"/);
   if (!m) throw new Error('header QR link (a.head-qr) not found in index.html');
   return m[1];

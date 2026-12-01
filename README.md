@@ -35,6 +35,37 @@ node --test tests/contrast.test.js
 
 Expected summary: `# pass 4` and `# fail 0` (exit code 0).
 
+## Demos and shared test output: use the synthetic copy
+
+The page is a public personal document. For a demo, a screen recording or a
+test log you share, run the tests against a synthetic copy instead:
+
+```bash
+npm run demo:synthetic
+```
+
+```bash
+CV_PAGE=.demo/index.html npm test
+```
+
+`scripts/synthetic.js` writes `.demo/index.html` and its QR code (git-ignored).
+It replaces the e-mail, phone, portfolio, GitHub and LinkedIn values, the name,
+the photo and the three "Additional" lines with fictitious data. It exits with
+an error if any real value is left; it never prints the values. It also takes a
+source and an output directory, e.g. for an older revision:
+`node scripts/synthetic.js <page.html> <dir>`.
+
+What the tests read and write:
+
+- **Read:** only the page under test and its local assets. Every
+  non-`file://` request is aborted.
+- **Write:** nothing. PDFs are generated in memory; `npm run qr` writes only
+  `qr-portfolio.svg`.
+- **Failure messages:** they never contain contact values; link targets are
+  shown as scheme plus a short hash, e.g. `mailto:#1a2b3c4d`.
+- **Credentials:** none are needed. The only network access is the one-time
+  `npx playwright install`.
+
 ## Accessibility contract
 
 Checked at two viewport widths — 1280 px (two-column layout) and 375 px
