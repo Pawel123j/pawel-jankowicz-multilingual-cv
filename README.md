@@ -1,6 +1,6 @@
 # Paweł Jankowicz — multilingual CV
 
-A single static page (`index.html` + `pawel.png`) with a five-language switcher
+A single static page (`index.html`, `pawel.png`, `qr-portfolio.svg`) with a five-language switcher
 (PL, EN, FR, DE, ES) and a print/PDF layout. There is no build step: open
 `index.html` in a browser, or use **Print → Save as PDF** for an A4 copy.
 
@@ -57,3 +57,10 @@ Checked at two viewport widths — 1280 px (two-column layout) and 375 px
   on the activated button and stays visible, and every button carries
   `aria-pressed` (`true` only for the active language), from the initial markup
   on and after clicks, keys or a restored saved choice.
+- **Contact data in HTML and PDF** (`tests/contacts.test.js`): a PDF printed
+  offline has the same link targets as the page (portfolio, e-mail, phone,
+  GitHub, LinkedIn) and every contact-bar entry as text, in all five
+  languages. The header QR code is the local file `qr-portfolio.svg`, so it
+  prints offline and no third-party service is called; the only external
+  requests are the Google Fonts. After changing the `a.head-qr` link, run
+  `npm run qr` to regenerate the QR code (the test fails while it is stale).
