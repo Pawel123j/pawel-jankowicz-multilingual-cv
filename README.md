@@ -7,15 +7,33 @@ A single static page (`index.html`, `pawel.png`, `qr-portfolio.svg`) with a five
 ## Tests
 
 The tests drive the page in headless Chromium through its public UI (the
-language bar) and block every non-local request, so they run offline.
+language bar) and block every non-local request, web fonts included, so they
+run offline with fallback fonts.
+
+Requirements: Node.js 20 or newer (required by Playwright 1.63 and pdf.js 4.10;
+see `engines` in `package.json`) and npm. No other system tools or services.
+
+From a clean checkout:
 
 ```bash
-npm install
+npm ci
+npx playwright install chromium
 npm test
 ```
 
-Requirements: Node.js 18+ and a Chromium that Playwright can launch
-(`npx playwright install chromium` if none is installed).
+- `npm ci` installs the pinned dev dependencies from `package-lock.json`.
+- `npx playwright install chromium` downloads the matching Chromium (about
+  115 MiB, once per machine). Skip it if Playwright already has a browser;
+  on a bare Linux host use `npx playwright install --with-deps chromium`.
+- `npm test` runs every `tests/*.test.js` file and exits with 0 when all pass.
+
+To check one path first, e.g. colour contrast at both widths:
+
+```bash
+node --test tests/contrast.test.js
+```
+
+Expected summary: `# pass 4` and `# fail 0` (exit code 0).
 
 ## Accessibility contract
 
