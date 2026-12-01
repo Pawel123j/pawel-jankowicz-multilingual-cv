@@ -13,6 +13,8 @@
   --line:#e6e6ef;--line-2:#d4d4e0;
   --violet:#7a5cff;--violet-2:#5b3ee6;--violet-soft:#f0ecff;
   --cyan:#0891b2;--cyan-soft:#e0f7fb;--green:#16a34a;
+  /* text-on-light tokens: >= 4.5:1 (WCAG AA) on --paper, #fafaff, --bg and their -soft pill backgrounds */
+  --violet-ink:#5b3ee6;--cyan-ink:#0e7490;--green-ink:#15803d;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -70,7 +72,7 @@ body{padding:30px 0;min-height:100vh}
 .cv-body{display:grid;grid-template-columns:280px 1fr;background:#fff}
 .side{background:#fafaff;padding:28px 28px 28px 40px;border-right:1px solid var(--line)}
 .side .blk{margin-bottom:24px}
-.side h3{font-family:'JetBrains Mono';font-size:11px;font-weight:700;color:var(--violet);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;padding-bottom:7px;border-bottom:2px solid var(--violet);display:inline-block}
+.side h3{font-family:'JetBrains Mono';font-size:11px;font-weight:700;color:var(--violet-ink);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;padding-bottom:7px;border-bottom:2px solid var(--violet);display:inline-block}
 .skills-list{display:flex;flex-direction:column;gap:8px}
 .sk{display:flex;align-items:center;gap:8px;font-size:13px}
 .sk .name{flex:1;font-weight:500}
@@ -82,18 +84,18 @@ body{padding:30px 0;min-height:100vh}
 .lang{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:13px;border-bottom:1px solid var(--line)}
 .lang:last-child{border-bottom:none}
 .lang .l-name{font-weight:500}
-.lang .l-lvl{font-family:'JetBrains Mono';font-size:11px;color:var(--violet);font-weight:600;background:var(--violet-soft);padding:2px 8px;border-radius:999px}
-.lang .l-lvl.native{color:var(--green);background:#dcfce7}
+.lang .l-lvl{font-family:'JetBrains Mono';font-size:11px;color:var(--violet-ink);font-weight:600;background:var(--violet-soft);padding:2px 8px;border-radius:999px}
+.lang .l-lvl.native{color:var(--green-ink);background:#dcfce7}
 .tags{display:flex;flex-wrap:wrap;gap:5px}
 .tag{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--violet-soft);color:var(--violet-2);font-size:11px;font-weight:600;font-family:'JetBrains Mono';letter-spacing:.3px}
-.tag.cyan{background:var(--cyan-soft);color:var(--cyan)}
+.tag.cyan{background:var(--cyan-soft);color:var(--cyan-ink)}
 .hob-list{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--ink-2)}
 .hob-list .h{display:flex;align-items:flex-start;gap:8px;line-height:1.4}
 .hob-list .h::before{content:"·";color:var(--violet);font-size:18px;line-height:1}
 
 /* MAIN */
 .main{padding:28px 36px 28px 28px}
-.main h2{font-family:'Space Grotesk';font-size:14px;font-weight:700;color:var(--violet);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.main h2{font-family:'Space Grotesk';font-size:14px;font-weight:700;color:var(--violet-ink);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px}
 .main h2::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--violet),transparent)}
 .main section{margin-bottom:22px}
 .summary{font-size:13.5px;line-height:1.65;color:var(--ink-2);padding:14px 18px;background:var(--violet-soft);border-radius:10px;border-left:3px solid var(--violet)}
@@ -109,7 +111,7 @@ body{padding:30px 0;min-height:100vh}
 .exp-item::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--paper);border:2px solid var(--violet)}
 .exp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:4px;flex-wrap:wrap}
 .exp-role{font-family:'Space Grotesk';font-size:15.5px;font-weight:700;letter-spacing:-.01em}
-.exp-when{font-family:'JetBrains Mono';font-size:11px;color:var(--violet);font-weight:600;background:var(--violet-soft);padding:2px 9px;border-radius:999px;white-space:nowrap}
+.exp-when{font-family:'JetBrains Mono';font-size:11px;color:var(--violet-ink);font-weight:600;background:var(--violet-soft);padding:2px 9px;border-radius:999px;white-space:nowrap}
 .exp-where{font-size:13px;color:var(--ink-2);margin-bottom:6px;font-style:italic}
 .exp-list{list-style:none}
 .exp-list li{font-size:12.5px;line-height:1.55;color:var(--ink-2);padding-left:14px;position:relative;margin-bottom:3px}
@@ -118,7 +120,7 @@ body{padding:30px 0;min-height:100vh}
 .cert-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
 .cert-grid .ci{font-size:12px;color:var(--ink-2);padding-left:14px;position:relative}
 .cert-grid .ci::before{content:"▸";position:absolute;left:0;color:var(--violet);font-weight:700}
-.qual-pill{display:inline-flex;font-family:'JetBrains Mono';font-size:11px;font-weight:700;background:#dcfce7;color:#16a34a;padding:3px 10px;border-radius:999px;letter-spacing:.5px;margin-right:5px}
+.qual-pill{display:inline-flex;font-family:'JetBrains Mono';font-size:11px;font-weight:700;background:#dcfce7;color:var(--green-ink);padding:3px 10px;border-radius:999px;letter-spacing:.5px;margin-right:5px}
 
 .cv-footer{background:#0a0f1f;color:rgba(255,255,255,.7);padding:14px 40px;font-size:11px;font-family:'JetBrains Mono';display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .cv-footer a{color:#a5d6f5;text-decoration:none}
@@ -367,9 +369,9 @@ body{padding:30px 0;min-height:100vh}
       <section>
         <h2 data-i18n="m_proj">🚀 Projekty i online presence</h2>
         <ul class="exp-list" style="padding-left:0">
-          <li><b data-i18n="p1_t">Portfolio web</b> — <span data-i18n="p1_d">dynamiczny portfolio site z AI chatem, 5-językowym przełącznikiem i 40+ skillami</span> → <a href="https://pawel123j.github.io" style="color:var(--violet);font-weight:600;text-decoration:none">pawel123j.github.io</a></li>
-          <li><b data-i18n="p2_t">Kod portfolio na GitHub</b> — <span data-i18n="p2_d">pełny source code (HTML/CSS/JS, no build step, vanilla)</span> → <a href="https://github.com/Pawel123j" style="color:var(--violet);font-weight:600;text-decoration:none">github.com/Pawel123j</a></li>
-          <li><b data-i18n="p3_t">Profil LinkedIn</b> — <span data-i18n="p3_d">sieć kontaktów, posty branżowe</span> → <a href="https://www.linkedin.com/in/pawe%C5%82-jankowicz-12b2b527b/" style="color:var(--violet);font-weight:600;text-decoration:none">linkedin.com/in/paweł-jankowicz</a></li>
+          <li><b data-i18n="p1_t">Portfolio web</b> — <span data-i18n="p1_d">dynamiczny portfolio site z AI chatem, 5-językowym przełącznikiem i 40+ skillami</span> → <a href="https://pawel123j.github.io" style="color:var(--violet-ink);font-weight:600;text-decoration:none">pawel123j.github.io</a></li>
+          <li><b data-i18n="p2_t">Kod portfolio na GitHub</b> — <span data-i18n="p2_d">pełny source code (HTML/CSS/JS, no build step, vanilla)</span> → <a href="https://github.com/Pawel123j" style="color:var(--violet-ink);font-weight:600;text-decoration:none">github.com/Pawel123j</a></li>
+          <li><b data-i18n="p3_t">Profil LinkedIn</b> — <span data-i18n="p3_d">sieć kontaktów, posty branżowe</span> → <a href="https://www.linkedin.com/in/pawe%C5%82-jankowicz-12b2b527b/" style="color:var(--violet-ink);font-weight:600;text-decoration:none">linkedin.com/in/paweł-jankowicz</a></li>
           <li><b data-i18n="p4_t">Home Cyber Lab</b> — <span data-i18n="p4_d">VirtualBox/VMware z Kali, Fedora, Ubuntu Server, Win Server — pentesty, hardening, Cisco Packet Tracer</span></li>
           <li><b data-i18n="p5_t">Python Automation Toolkit</b> — <span data-i18n="p5_d">skrypty do przetwarzania danych, raportowania i web scrapingu (pandas, openpyxl, REST API)</span></li>
           <li><b data-i18n="p6_t">AI Content Lab</b> — <span data-i18n="p6_d">eksperymenty z ChatGPT, Claude Code, Codex, ElevenLabs i Kling AI w produkcji multimedialnej</span></li>
@@ -387,7 +389,7 @@ body{padding:30px 0;min-height:100vh}
 
 <p style="text-align:center;margin-top:18px;color:#6b7280;font-size:12px;font-family:'JetBrains Mono'" class="no-print" data-i18n="hint">💡 Kliknij <b>"Pobierz PDF"</b> w prawym dolnym rogu albo użyj <b>Ctrl+P → Zapisz jako PDF</b></p>
 
-<p style="text-align:center;margin-top:8px;margin-bottom:30px;font-size:10.5px;color:#7a5cff;font-family:'JetBrains Mono'" class="no-print" data-i18n="rodo">Wyrażam zgodę na przetwarzanie moich danych osobowych dla potrzeb niezbędnych do realizacji procesu rekrutacji (zgodnie z RODO)</p>
+<p style="text-align:center;margin-top:8px;margin-bottom:30px;font-size:10.5px;color:var(--violet-ink);font-family:'JetBrains Mono'" class="no-print" data-i18n="rodo">Wyrażam zgodę na przetwarzanie moich danych osobowych dla potrzeb niezbędnych do realizacji procesu rekrutacji (zgodnie z RODO)</p>
 
 <script>
 const I18N = {
