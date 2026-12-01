@@ -160,11 +160,11 @@ body{padding:30px 0;min-height:100vh}
 
 <!-- LANG SWITCHER -->
 <div class="lang-bar no-print">
-  <button data-lang="pl" class="active">PL</button>
-  <button data-lang="en">EN</button>
-  <button data-lang="fr">FR</button>
-  <button data-lang="de">DE</button>
-  <button data-lang="es">ES</button>
+  <button data-lang="pl" class="active" aria-pressed="true">PL</button>
+  <button data-lang="en" aria-pressed="false">EN</button>
+  <button data-lang="fr" aria-pressed="false">FR</button>
+  <button data-lang="de" aria-pressed="false">DE</button>
+  <button data-lang="es" aria-pressed="false">ES</button>
 </div>
 
 <button class="print-fab no-print" onclick="window.print()" data-i18n="print_btn">⬇ Pobierz PDF / Drukuj</button>
@@ -640,6 +640,7 @@ function applyLang(lang){
   });
   document.querySelectorAll('.lang-bar button').forEach(b=>{
     b.classList.toggle('active', b.dataset.lang===lang);
+    b.setAttribute('aria-pressed', String(b.dataset.lang===lang));
   });
   try{ localStorage.setItem('pj_cv_lang', lang); }catch(e){}
   document.title = lang==='pl'?'Paweł Jankowicz — CV':lang==='en'?'Paweł Jankowicz — Resume':lang==='fr'?'Paweł Jankowicz — CV':lang==='de'?'Paweł Jankowicz — Lebenslauf':'Paweł Jankowicz — CV';

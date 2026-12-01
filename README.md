@@ -52,3 +52,8 @@ Checked at two viewport widths — 1280 px (two-column layout) and 375 px
   date → company with nothing in between. Poppler's layout mode
   (`pdftotext` without `-raw`) is a column-guessing heuristic and is not part
   of the contract: on page 2 it mixes sidebar skill chips into the Linkart entry.
+- **Keyboard focus on language change** (`tests/focus.test.js`): the language
+  buttons are reachable with Tab and activated with Enter or Space; focus stays
+  on the activated button and stays visible, and every button carries
+  `aria-pressed` (`true` only for the active language), from the initial markup
+  on and after clicks, keys or a restored saved choice.
