@@ -40,3 +40,9 @@ Checked at two viewport widths — 1280 px (two-column layout) and 375 px
   label resolves to the same months and years (e.g. Pekao `2023-12 → 2026-08`)
   in all five languages; month names are parsed with a table kept in the test,
   independent of the page's `I18N`.
+- **A4 print** (`tests/print.test.js`): **Print → Save as PDF** (A4, margins
+  none, backgrounds on) gives exactly two pages in every language, with the
+  footer on page 2; print-only rules keep each entry title with its first
+  bullet and never split a bullet, certificate, skill or language row. The
+  screen layout is unaffected. Headroom is small: the German view, the tallest,
+  takes about two more one-line bullets before a third page appears.

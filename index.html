@@ -132,6 +132,16 @@ body{padding:30px 0;min-height:100vh}
   @page{size:A4;margin:0}
   .stats-bar{break-inside:avoid;page-break-inside:avoid}
   .hero-stack{break-inside:avoid;page-break-inside:avoid}
+  /* A4 contract: every language fits on 2 pages and no entry, bullet or title is split from its content */
+  .cv-header{padding:24px 40px}
+  .main{padding:20px 36px 12px 28px}
+  .main section{margin-bottom:14px}
+  .exp-item{margin-bottom:12px}
+  .exp-list li{margin-bottom:1px}
+  .hero-stack{margin-top:10px}
+  .exp-head,.exp-where,.main h2,.side h2{break-after:avoid;page-break-after:avoid}
+  .exp-list li,.cert-grid .ci,.sk,.lang,.hob-list .h{break-inside:avoid;page-break-inside:avoid}
+  .cv-footer{break-before:avoid;page-break-before:avoid}
 }
 @media (max-width:760px){
   .cv-body{grid-template-columns:1fr}
