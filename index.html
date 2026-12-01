@@ -13,6 +13,8 @@
   --line:#e6e6ef;--line-2:#d4d4e0;
   --violet:#7a5cff;--violet-2:#5b3ee6;--violet-soft:#f0ecff;
   --cyan:#0891b2;--cyan-soft:#e0f7fb;--green:#16a34a;
+  /* text-on-light tokens: >= 4.5:1 (WCAG AA) on --paper, #fafaff, --bg and their -soft pill backgrounds */
+  --violet-ink:#5b3ee6;--cyan-ink:#0e7490;--green-ink:#15803d;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -70,7 +72,7 @@ body{padding:30px 0;min-height:100vh}
 .cv-body{display:grid;grid-template-columns:280px 1fr;background:#fff}
 .side{background:#fafaff;padding:28px 28px 28px 40px;border-right:1px solid var(--line)}
 .side .blk{margin-bottom:24px}
-.side h3{font-family:'JetBrains Mono';font-size:11px;font-weight:700;color:var(--violet);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;padding-bottom:7px;border-bottom:2px solid var(--violet);display:inline-block}
+.side h2{font-family:'JetBrains Mono';font-size:11px;font-weight:700;color:var(--violet-ink);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px;padding-bottom:7px;border-bottom:2px solid var(--violet);display:inline-block}
 .skills-list{display:flex;flex-direction:column;gap:8px}
 .sk{display:flex;align-items:center;gap:8px;font-size:13px}
 .sk .name{flex:1;font-weight:500}
@@ -82,18 +84,18 @@ body{padding:30px 0;min-height:100vh}
 .lang{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:13px;border-bottom:1px solid var(--line)}
 .lang:last-child{border-bottom:none}
 .lang .l-name{font-weight:500}
-.lang .l-lvl{font-family:'JetBrains Mono';font-size:11px;color:var(--violet);font-weight:600;background:var(--violet-soft);padding:2px 8px;border-radius:999px}
-.lang .l-lvl.native{color:var(--green);background:#dcfce7}
+.lang .l-lvl{font-family:'JetBrains Mono';font-size:11px;color:var(--violet-ink);font-weight:600;background:var(--violet-soft);padding:2px 8px;border-radius:999px}
+.lang .l-lvl.native{color:var(--green-ink);background:#dcfce7}
 .tags{display:flex;flex-wrap:wrap;gap:5px}
 .tag{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--violet-soft);color:var(--violet-2);font-size:11px;font-weight:600;font-family:'JetBrains Mono';letter-spacing:.3px}
-.tag.cyan{background:var(--cyan-soft);color:var(--cyan)}
+.tag.cyan{background:var(--cyan-soft);color:var(--cyan-ink)}
 .hob-list{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--ink-2)}
 .hob-list .h{display:flex;align-items:flex-start;gap:8px;line-height:1.4}
 .hob-list .h::before{content:"·";color:var(--violet);font-size:18px;line-height:1}
 
 /* MAIN */
 .main{padding:28px 36px 28px 28px}
-.main h2{font-family:'Space Grotesk';font-size:14px;font-weight:700;color:var(--violet);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.main h2{font-family:'Space Grotesk';font-size:14px;font-weight:700;color:var(--violet-ink);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:10px}
 .main h2::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--violet),transparent)}
 .main section{margin-bottom:22px}
 .summary{font-size:13.5px;line-height:1.65;color:var(--ink-2);padding:14px 18px;background:var(--violet-soft);border-radius:10px;border-left:3px solid var(--violet)}
@@ -109,7 +111,7 @@ body{padding:30px 0;min-height:100vh}
 .exp-item::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--paper);border:2px solid var(--violet)}
 .exp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:4px;flex-wrap:wrap}
 .exp-role{font-family:'Space Grotesk';font-size:15.5px;font-weight:700;letter-spacing:-.01em}
-.exp-when{font-family:'JetBrains Mono';font-size:11px;color:var(--violet);font-weight:600;background:var(--violet-soft);padding:2px 9px;border-radius:999px;white-space:nowrap}
+.exp-when{font-family:'JetBrains Mono';font-size:11px;color:var(--violet-ink);font-weight:600;background:var(--violet-soft);padding:2px 9px;border-radius:999px;white-space:nowrap}
 .exp-where{font-size:13px;color:var(--ink-2);margin-bottom:6px;font-style:italic}
 .exp-list{list-style:none}
 .exp-list li{font-size:12.5px;line-height:1.55;color:var(--ink-2);padding-left:14px;position:relative;margin-bottom:3px}
@@ -118,7 +120,7 @@ body{padding:30px 0;min-height:100vh}
 .cert-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
 .cert-grid .ci{font-size:12px;color:var(--ink-2);padding-left:14px;position:relative}
 .cert-grid .ci::before{content:"▸";position:absolute;left:0;color:var(--violet);font-weight:700}
-.qual-pill{display:inline-flex;font-family:'JetBrains Mono';font-size:11px;font-weight:700;background:#dcfce7;color:#16a34a;padding:3px 10px;border-radius:999px;letter-spacing:.5px;margin-right:5px}
+.qual-pill{display:inline-flex;font-family:'JetBrains Mono';font-size:11px;font-weight:700;background:#dcfce7;color:var(--green-ink);padding:3px 10px;border-radius:999px;letter-spacing:.5px;margin-right:5px}
 
 .cv-footer{background:#0a0f1f;color:rgba(255,255,255,.7);padding:14px 40px;font-size:11px;font-family:'JetBrains Mono';display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .cv-footer a{color:#a5d6f5;text-decoration:none}
@@ -130,6 +132,16 @@ body{padding:30px 0;min-height:100vh}
   @page{size:A4;margin:0}
   .stats-bar{break-inside:avoid;page-break-inside:avoid}
   .hero-stack{break-inside:avoid;page-break-inside:avoid}
+  /* A4 contract: every language fits on 2 pages and no entry, bullet or title is split from its content */
+  .cv-header{padding:24px 40px}
+  .main{padding:20px 36px 12px 28px}
+  .main section{margin-bottom:14px}
+  .exp-item{margin-bottom:12px}
+  .exp-list li{margin-bottom:1px}
+  .hero-stack{margin-top:10px}
+  .exp-head,.exp-where,.main h2,.side h2{break-after:avoid;page-break-after:avoid}
+  .exp-list li,.cert-grid .ci,.sk,.lang,.hob-list .h{break-inside:avoid;page-break-inside:avoid}
+  .cv-footer{break-before:avoid;page-break-before:avoid}
 }
 @media (max-width:760px){
   .cv-body{grid-template-columns:1fr}
@@ -148,11 +160,11 @@ body{padding:30px 0;min-height:100vh}
 
 <!-- LANG SWITCHER -->
 <div class="lang-bar no-print">
-  <button data-lang="pl" class="active">PL</button>
-  <button data-lang="en">EN</button>
-  <button data-lang="fr">FR</button>
-  <button data-lang="de">DE</button>
-  <button data-lang="es">ES</button>
+  <button data-lang="pl" class="active" aria-pressed="true">PL</button>
+  <button data-lang="en" aria-pressed="false">EN</button>
+  <button data-lang="fr" aria-pressed="false">FR</button>
+  <button data-lang="de" aria-pressed="false">DE</button>
+  <button data-lang="es" aria-pressed="false">ES</button>
 </div>
 
 <button class="print-fab no-print" onclick="window.print()" data-i18n="print_btn">⬇ Pobierz PDF / Drukuj</button>
@@ -167,12 +179,12 @@ body{padding:30px 0;min-height:100vh}
         <div class="ini" style="display:none">PJ</div>
       </div>
       <div>
-        <div class="head-name">Paweł Jankowicz</div>
+        <h1 class="head-name">Paweł Jankowicz</h1>
         <div class="head-role" data-i18n="head_role"><span data-i18n="role_main">Technik Informatyk</span> · <span>FinTech</span> · AI · <span>Cybersecurity</span></div>
         <div class="head-tag"><span class="dot"></span><span data-i18n="head_status">Otwarty na nowe wyzwania w IT · Kraków · Remote OK</span></div>
       </div>
       <a class="head-qr" href="https://pawel123j.github.io" target="_blank" rel="noopener" title="Portfolio">
-        <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=0&data=https%3A%2F%2Fpawel123j.github.io" alt="QR → Portfolio">
+        <img src="qr-portfolio.svg" alt="QR → Portfolio">
         <div class="head-qr-label" data-i18n="qr_label">Portfolio →</div>
       </a>
     </div>
@@ -204,7 +216,7 @@ body{padding:30px 0;min-height:100vh}
     <aside class="side">
 
       <div class="blk">
-        <h3 data-i18n="sd_skills">Skills</h3>
+        <h2 data-i18n="sd_skills">Skills</h2>
         <div class="skills-list">
           <div class="sk-cat" data-i18n="cat_data">Bazy / Data / Analytics</div>
           <div class="sk"><span class="name">SQL / MySQL</span><span class="lvl"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span></span></div>
@@ -239,7 +251,7 @@ body{padding:30px 0;min-height:100vh}
       </div>
 
       <div class="blk">
-        <h3 data-i18n="sd_langs">Języki obce</h3>
+        <h2 data-i18n="sd_langs">Języki obce</h2>
         <div class="lang"><span class="l-name" data-i18n="lpl">Polski</span><span class="l-lvl native" data-i18n="native">Native</span></div>
         <div class="lang"><span class="l-name" data-i18n="len">Angielski</span><span class="l-lvl">B1 → C1</span></div>
         <div class="lang"><span class="l-name" data-i18n="lde">Niemiecki</span><span class="l-lvl">A2</span></div>
@@ -248,7 +260,7 @@ body{padding:30px 0;min-height:100vh}
       </div>
 
       <div class="blk">
-        <h3 data-i18n="sd_int">Zainteresowania</h3>
+        <h2 data-i18n="sd_int">Zainteresowania</h2>
         <div class="hob-list">
           <div class="h" data-i18n="int1">¡Hala Madrid! · Real Madryt</div>
           <div class="h" data-i18n="int2">Rozwój osobisty · motywacja</div>
@@ -261,7 +273,7 @@ body{padding:30px 0;min-height:100vh}
       </div>
 
       <div class="blk">
-        <h3 data-i18n="sd_extra">Dodatkowo</h3>
+        <h2 data-i18n="sd_extra">Dodatkowo</h2>
         <div class="hob-list">
           <div class="h" data-i18n="ex1">Orzeczenie o niepełnosprawności (II grupa) — bez wpływu na pracę biurową / IT</div>
           <div class="h" data-i18n="ex2">Samouk · szybko adaptuję się do nowych technologii</div>
@@ -367,9 +379,9 @@ body{padding:30px 0;min-height:100vh}
       <section>
         <h2 data-i18n="m_proj">🚀 Projekty i online presence</h2>
         <ul class="exp-list" style="padding-left:0">
-          <li><b data-i18n="p1_t">Portfolio web</b> — <span data-i18n="p1_d">dynamiczny portfolio site z AI chatem, 5-językowym przełącznikiem i 40+ skillami</span> → <a href="https://pawel123j.github.io" style="color:var(--violet);font-weight:600;text-decoration:none">pawel123j.github.io</a></li>
-          <li><b data-i18n="p2_t">Kod portfolio na GitHub</b> — <span data-i18n="p2_d">pełny source code (HTML/CSS/JS, no build step, vanilla)</span> → <a href="https://github.com/Pawel123j" style="color:var(--violet);font-weight:600;text-decoration:none">github.com/Pawel123j</a></li>
-          <li><b data-i18n="p3_t">Profil LinkedIn</b> — <span data-i18n="p3_d">sieć kontaktów, posty branżowe</span> → <a href="https://www.linkedin.com/in/pawe%C5%82-jankowicz-12b2b527b/" style="color:var(--violet);font-weight:600;text-decoration:none">linkedin.com/in/paweł-jankowicz</a></li>
+          <li><b data-i18n="p1_t">Portfolio web</b> — <span data-i18n="p1_d">dynamiczny portfolio site z AI chatem, 5-językowym przełącznikiem i 40+ skillami</span> → <a href="https://pawel123j.github.io" style="color:var(--violet-ink);font-weight:600;text-decoration:none">pawel123j.github.io</a></li>
+          <li><b data-i18n="p2_t">Kod portfolio na GitHub</b> — <span data-i18n="p2_d">pełny source code (HTML/CSS/JS, no build step, vanilla)</span> → <a href="https://github.com/Pawel123j" style="color:var(--violet-ink);font-weight:600;text-decoration:none">github.com/Pawel123j</a></li>
+          <li><b data-i18n="p3_t">Profil LinkedIn</b> — <span data-i18n="p3_d">sieć kontaktów, posty branżowe</span> → <a href="https://www.linkedin.com/in/pawe%C5%82-jankowicz-12b2b527b/" style="color:var(--violet-ink);font-weight:600;text-decoration:none">linkedin.com/in/paweł-jankowicz</a></li>
           <li><b data-i18n="p4_t">Home Cyber Lab</b> — <span data-i18n="p4_d">VirtualBox/VMware z Kali, Fedora, Ubuntu Server, Win Server — pentesty, hardening, Cisco Packet Tracer</span></li>
           <li><b data-i18n="p5_t">Python Automation Toolkit</b> — <span data-i18n="p5_d">skrypty do przetwarzania danych, raportowania i web scrapingu (pandas, openpyxl, REST API)</span></li>
           <li><b data-i18n="p6_t">AI Content Lab</b> — <span data-i18n="p6_d">eksperymenty z ChatGPT, Claude Code, Codex, ElevenLabs i Kling AI w produkcji multimedialnej</span></li>
@@ -387,7 +399,7 @@ body{padding:30px 0;min-height:100vh}
 
 <p style="text-align:center;margin-top:18px;color:#6b7280;font-size:12px;font-family:'JetBrains Mono'" class="no-print" data-i18n="hint">💡 Kliknij <b>"Pobierz PDF"</b> w prawym dolnym rogu albo użyj <b>Ctrl+P → Zapisz jako PDF</b></p>
 
-<p style="text-align:center;margin-top:8px;margin-bottom:30px;font-size:10.5px;color:#7a5cff;font-family:'JetBrains Mono'" class="no-print" data-i18n="rodo">Wyrażam zgodę na przetwarzanie moich danych osobowych dla potrzeb niezbędnych do realizacji procesu rekrutacji (zgodnie z RODO)</p>
+<p style="text-align:center;margin-top:8px;margin-bottom:30px;font-size:10.5px;color:var(--violet-ink);font-family:'JetBrains Mono'" class="no-print" data-i18n="rodo">Wyrażam zgodę na przetwarzanie moich danych osobowych dla potrzeb niezbędnych do realizacji procesu rekrutacji (zgodnie z RODO)</p>
 
 <script>
 const I18N = {
@@ -619,7 +631,8 @@ const I18N = {
 };
 
 function applyLang(lang){
-  const dict = I18N[lang] || I18N.pl;
+  if(!I18N.hasOwnProperty(lang)) lang = 'pl'; // unknown code (e.g. stale localStorage): content, <html lang>, button and storage all fall back to PL
+  const dict = I18N[lang];
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-i18n]').forEach(el=>{
     const k = el.getAttribute('data-i18n');
@@ -627,6 +640,7 @@ function applyLang(lang){
   });
   document.querySelectorAll('.lang-bar button').forEach(b=>{
     b.classList.toggle('active', b.dataset.lang===lang);
+    b.setAttribute('aria-pressed', String(b.dataset.lang===lang));
   });
   try{ localStorage.setItem('pj_cv_lang', lang); }catch(e){}
   document.title = lang==='pl'?'Paweł Jankowicz — CV':lang==='en'?'Paweł Jankowicz — Resume':lang==='fr'?'Paweł Jankowicz — CV':lang==='de'?'Paweł Jankowicz — Lebenslauf':'Paweł Jankowicz — CV';

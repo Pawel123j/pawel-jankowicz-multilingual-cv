@@ -1,0 +1,20 @@
+{
+  "name": "pawel-jankowicz-multilingual-cv",
+  "private": true,
+  "description": "Static single-page multilingual CV. Tests only; there is no build step.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "qr": "node scripts/qr.js",
+    "demo:synthetic": "node scripts/synthetic.js",
+    "demo": "bash scripts/demo.sh"
+  },
+  "devDependencies": {
+    "axe-core": "4.10.3",
+    "pdfjs-dist": "4.10.38",
+    "playwright": "1.63.0",
+    "qrcode": "1.5.4"
+  }
+}
