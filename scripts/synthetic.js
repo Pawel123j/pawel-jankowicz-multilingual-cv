@@ -21,9 +21,14 @@ const FAKE = {
   site: 'example.org', github: 'github.com/example-candidate', linkedin: 'www.linkedin.com/in/example-candidate/',
 };
 
-function main() {
+async function main() {
   let html = fs.readFileSync(src, 'utf8');
-  const grab = (re, what) => { const m = html.match(re); if (!m) throw new Error(`${what} not found in source page`); return m[1]; };
+  const grab = (re, what) => {
+    const m = html.match(re);
+    const v = m && m.slice(1).find(g => g !== undefined);
+    if (!v) throw new Error(`${what} not found in source page`);
+    return v;
+  };
   const real = {
     email: grab(/href="mailto:([^"]+)"/, 'e-mail link'),
     phone: grab(/href="tel:([^"]+)"/, 'phone link'),
@@ -41,23 +46,26 @@ function main() {
     [real.site, FAKE.site], [`github.com/${real.githubUser}`, FAKE.github], [`@${real.githubUser}`, '@example-candidate'],
     [real.name, FAKE.name], ['>PJ<', `>${FAKE.initials}<`], ['src="pawel.png"', 'src="synthetic-photo-missing.png"'],
   ];
-  for (const [from, to] of swaps) html = html.split(from).join(to);
+  for (const [from, to] of swaps) {
+    if (!from) throw new Error(`empty value for replacement "${to}"`);
+    html = html.split(from).join(to);
+  }
   // Sensitive personal lines ("Additional" block): replace in markup and in every I18N dictionary.
   html = html.replace(/(data-i18n="ex[123]">)[^<]*/g, '$1Synthetic line');
   html = html.replace(/\bex([123]):"[^"]*"/g, 'ex$1:"Synthetic line $1"');
 
-  fs.mkdirSync(outDir, { recursive: true });
   const out = path.join(outDir, 'index.html');
-  fs.writeFileSync(out, html);
-  qr.render(qr.portfolioUrl(out)).then(svg => {
+  // Check before writing anything: no real value may survive (values are not printed).
+  const lower = html.toLowerCase();
+  const nameParts = real.name.toLowerCase().split(/\s+/).filter(w => w.length > 2).map((w, i) => [`name part ${i + 1}`, w]);
+  const leaks = [...Object.entries({ ...real, shownPhone, handle }), ...nameParts]
+    .filter(([, v]) => lower.includes(String(v).toLowerCase())).map(([k]) => k);
+  if (leaks.length) throw new Error(`synthetic copy would still contain: ${leaks.join(', ')}; nothing written`);
+  return qr.render(qr.portfolioUrl(src).replace(real.site, FAKE.site)).then(svg => {
+    fs.mkdirSync(outDir, { recursive: true });
+    fs.writeFileSync(out, html);
     fs.writeFileSync(path.join(outDir, 'qr-portfolio.svg'), svg);
-    // Self-check: no real contact value may survive (values are not printed).
-    const lower = html.toLowerCase();
-    const nameParts = real.name.toLowerCase().split(/\s+/).filter(w => w.length > 2).map((w, i) => [`name part ${i + 1}`, w]);
-    const leaks = [...Object.entries({ ...real, shownPhone, handle }), ...nameParts]
-      .filter(([, v]) => lower.includes(String(v).toLowerCase())).map(([k]) => k);
-    if (leaks.length) { console.error(`synthetic copy still contains: ${leaks.join(', ')}`); process.exit(1); }
     console.log(`wrote ${path.relative(ROOT, out)} (synthetic contacts, name, photo and personal lines)`);
   });
 }
-main();
+main().catch(e => { console.error(e.message); process.exit(1); });
