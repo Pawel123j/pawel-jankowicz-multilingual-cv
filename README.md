@@ -4,6 +4,21 @@ A single static page (`index.html`, `pawel.png`, `qr-portfolio.svg`) with a five
 (PL, EN, FR, DE, ES) and a print/PDF layout. There is no build step: open
 `index.html` in a browser, or use **Print → Save as PDF** for an A4 copy.
 
+## Shareable language links
+
+Add `?lang=` to the address to open the CV in a given language, e.g.
+`index.html?lang=en` (codes: `pl`, `en`, `fr`, `de`, `es`, lower case).
+
+- A supported code wins over the language saved by an earlier visit. Opening
+  such a link does not overwrite the visitor's own saved choice.
+- A missing, empty or unsupported value (`?lang=it`, `?lang=EN`) is ignored:
+  the page uses the saved choice, else Polish, exactly as without the parameter.
+- Clicking a language button on a `?lang=` page saves that choice and updates
+  the parameter in the address bar, so a reload or a copied link shows the
+  language now on screen. Without the parameter the address is left unchanged.
+- Print → Save as PDF prints the language on screen, so a `?lang=` link gives
+  that language's two-page A4 PDF.
+
 ## Tests
 
 The tests drive the page in headless Chromium through its public UI (the
@@ -106,6 +121,13 @@ Checked at two viewport widths — 1280 px (two-column layout) and 375 px
   date → company with nothing in between. Poppler's layout mode
   (`pdftotext` without `-raw`) is a column-guessing heuristic and is not part
   of the contract: on page 2 it mixes sidebar skill chips into the Linkart entry.
+- **Shareable language links** (`tests/url-lang.test.js`): for each of the
+  five codes, `?lang=` overrides a different saved language (content,
+  `<html lang>`, active button, `aria-pressed`) before and after a reload,
+  without changing the stored value; unsupported values (`it`, `EN`, empty,
+  `toString`, ` en`) behave like no parameter; a manual switch on a `?lang=`
+  page updates both the stored value and the address and survives a reload;
+  a `?lang=` page prints that language's section titles on two A4 pages.
 - **Keyboard focus on language change** (`tests/focus.test.js`): the language
   buttons are reachable with Tab and activated with Enter or Space; focus stays
   on the activated button and stays visible, and every button carries
