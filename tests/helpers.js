@@ -30,11 +30,12 @@ async function launch() { browser = await chromium.launch(); }
 async function close() { await browser.close(); }
 
 // Loads the page the way a visitor does: the public file, no private hooks.
-async function openPage(width) {
+// `query` is an optional search string such as '?lang=en' (a shared language link).
+async function openPage(width, query = '') {
   const ctx = await browser.newContext({ viewport: { width, height: 900 } });
   const page = await ctx.newPage();
   await page.route('**/*', r => (r.request().url().startsWith('file:') ? r.continue() : r.abort()));
-  await page.goto(PAGE_URL);
+  await page.goto(PAGE_URL + query);
   return { ctx, page };
 }
 
@@ -44,4 +45,4 @@ async function switchLang(page, lang) {
   require('node:assert/strict').equal(await page.evaluate(() => document.documentElement.lang), lang);
 }
 
-module.exports = { PAGE_FILE, AXE, LANGS, WIDTHS, contrast, launch, close, openPage, switchLang };
+module.exports = { PAGE_FILE, PAGE_URL, AXE, LANGS, WIDTHS, contrast, launch, close, openPage, switchLang };

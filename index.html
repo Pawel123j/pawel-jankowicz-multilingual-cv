@@ -630,7 +630,9 @@ const I18N = {
   }
 };
 
-function applyLang(lang){
+// persist=false renders a language without touching the saved preference
+// (used for a shared ?lang= link, so opening one does not overwrite a visitor's own choice).
+function applyLang(lang, persist){
   if(!I18N.hasOwnProperty(lang)) lang = 'pl'; // unknown code (e.g. stale localStorage): content, <html lang>, button and storage all fall back to PL
   const dict = I18N[lang];
   document.documentElement.lang = lang;
@@ -642,12 +644,39 @@ function applyLang(lang){
     b.classList.toggle('active', b.dataset.lang===lang);
     b.setAttribute('aria-pressed', String(b.dataset.lang===lang));
   });
-  try{ localStorage.setItem('pj_cv_lang', lang); }catch(e){}
+  if(persist !== false){ try{ localStorage.setItem('pj_cv_lang', lang); }catch(e){} }
   document.title = lang==='pl'?'Paweł Jankowicz — CV':lang==='en'?'Paweł Jankowicz — Resume':lang==='fr'?'Paweł Jankowicz — CV':lang==='de'?'Paweł Jankowicz — Lebenslauf':'Paweł Jankowicz — CV';
 }
-document.querySelectorAll('.lang-bar button').forEach(b=>b.addEventListener('click', ()=>applyLang(b.dataset.lang)));
-const saved = (function(){try{return localStorage.getItem('pj_cv_lang')}catch(e){return null}})();
-applyLang(saved || 'pl');
+// Shareable language links: ?lang=pl|en|fr|de|es (case-sensitive, like the stored codes).
+// A supported value wins over the saved preference; a missing or unsupported value
+// leaves the URL alone and falls through to the saved preference / PL, as before.
+function urlLang(){
+  try{
+    const v = new URLSearchParams(location.search).get('lang');
+    return v !== null && I18N.hasOwnProperty(v) ? v : null;
+  }catch(e){ return null; }
+}
+// After a manual switch on a page opened with a valid ?lang=, keep the address in step,
+// so a reload shows the language just chosen and a copied link shares it.
+function syncUrlLang(lang){
+  if(urlLang() === null) return;
+  try{
+    const u = new URL(location.href);
+    u.searchParams.set('lang', lang);
+    history.replaceState(history.state, '', u.href);
+  }catch(e){}
+}
+document.querySelectorAll('.lang-bar button').forEach(b=>b.addEventListener('click', ()=>{
+  applyLang(b.dataset.lang);
+  syncUrlLang(b.dataset.lang);
+}));
+const linked = urlLang();
+if(linked){
+  applyLang(linked, false);
+}else{
+  const saved = (function(){try{return localStorage.getItem('pj_cv_lang')}catch(e){return null}})();
+  applyLang(saved || 'pl');
+}
 </script>
 
 </body>
